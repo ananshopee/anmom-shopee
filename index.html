@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ENCR2H1LWV"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-ENCR2H1LWV');
+    </script>
+
+    <meta charset="UTF-8">
+    
+    <!-- 自動補上 openExternalBrowser=1 參數以確保跳出 LINE 內建瀏覽器 -->
+    <script>
+        if (!window.location.search.includes('openExternalBrowser=1')) {
+            var newSearch = window.location.search 
+                ? window.location.search + '&openExternalBrowser=1' 
+                : '?openExternalBrowser=1';
+            window.location.replace(window.location.pathname + newSearch + window.location.hash);
+        }
+    </script>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安媽陪你買 - 蝦皮社群推廣券</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-ios.jpg">
+    <link rel="manifest" href="manifest.json">
+
+    <!-- 社群分享預覽圖片卡片設定 -->
+    <meta property="og:title" content="安媽陪你買-蝦皮社群推廣券">
+    <meta property="og:description" content="貼上商品網址-轉換連結享折扣">
+    <meta property="og:image" content="https://ananshopee.github.io/anmom-shopee/og-cover.jpg">
+    <meta property="og:type" content="website">
+
+    <style>
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        body { background-color: #f4f5f7; margin: 0; padding: 15px 10px; display: flex; flex-direction: column; align-items: center; }
+        .card { background: white; width: 100%; max-width: 420px; border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); overflow: hidden; }
+        
+        /* Header 佈局 */
+        .header { background: #8c52ff; color: white; padding: 16px 20px; display: flex; align-items: center; justify-content: center; position: relative; }
+        .header-title-box { text-align: center; display: flex; flex-direction: column; align-items: center; }
+        .header-main-title { display: flex; align-items: center; gap: 6px; font-size: 22px; font-weight: bold; }
+        .header-sub-title { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+        
+        /* 左下角按鈕樣式（短影音） */
+        .header-action-left { 
+            position: absolute; 
+            left: 16px; 
+            bottom: 8px; 
+            display: flex; 
+            align-items: center; 
+        }
+
+        /* 右下角按鈕樣式（記事本 / 上傳表單） */
+        .header-action-right { 
+            position: absolute; 
+            right: 16px; 
+            bottom: 8px; 
+            display: flex; 
+            align-items: center; 
+        }
+
+        .header-action-btn { 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            text-decoration: none; 
+        }
+        .header-action-icon { 
+            width: 28px; 
+            height: 28px; 
+            object-fit: contain; 
+            display: block; 
+        }
+        /* 針對右側「記事本 / 上傳表單」圖片微調尺寸 */
+        .header-action-icon.form-icon {
+            width: 32px;
+            height: 32px;
+        }
+
+        .content { padding: 16px; }
+        
+        /* 置中的貼上工具區塊 */
+        .input-tools { display: flex; justify-content: center; align-items: center; margin-bottom: 8px; }
+        .btn-paste { background: white; border: 1px solid #dcdfe6; border-radius: 20px; padding: 6px 14px; font-size: 14px; font-weight: 500; color: #333; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+        .status-tag { font-size: 13px; color: #8c52ff; font-weight: bold; margin-left: 8px; }
+        
+        .textarea-wrapper { position: relative; width: 100%; }
+        textarea { width: 100%; height: 130px; border: 1px solid #e4e7ed; border-radius: 14px; padding: 12px 35px 12px 12px; font-size: 13px; resize: none; outline: none; background: #fafafa; line-height: 1.4; color: #333; }
+        textarea::placeholder { color: #b0b5c1; }
+        textarea:focus { border-color: #8c52ff; background: #fff; }
+        .btn-clear { position: absolute; right: 12px; top: 12px; background: #eef0f4; border: none; border-radius: 6px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: #909399; font-size: 14px; }
+
+        .result-header { display: flex; align-items: center; justify-content: space-between; margin: 18px 0 10px; }
+        .result-title { font-size: 14px; font-weight: bold; color: #333; }
+        .action-btns-group { display: flex; gap: 6px; align-items: center; }
+        .btn-action-sm { background: white; border: 1px solid #dcdfe6; border-radius: 8px; padding: 4px 8px; font-size: 12px; font-weight: bold; color: #409eff; display: flex; align-items: center; gap: 3px; cursor: pointer; }
+        .cart-tag { background: #fef0f0; border: 1px solid #fde2e2; border-radius: 12px; padding: 4px 8px; font-size: 11px; color: #f56c6c; font-weight: bold; display: flex; align-items: center; gap: 2px; }
+        .result-card { background: #f8f6fe; border-radius: 14px; padding: 12px; margin-bottom: 15px; border: 1px solid #f0ebfd; }
+        .origin-link-text { font-size: 12px; color: #a8a8a8; word-break: break-all; margin-bottom: 6px; }
+        .converted-url-box { font-family: monospace; font-size: 13px; color: #2c3e50; word-break: break-all; line-height: 1.4; margin-bottom: 12px; }
+        .result-bottom-btns { display: flex; gap: 8px; }
+        .btn-go { flex: 1.2; background: #8c52ff; color: white; border: none; border-radius: 10px; padding: 8px 0; font-size: 13px; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; text-decoration: none; }
+        .btn-card-action { flex: 1; background: white; border: 1px solid #dcdfe6; border-radius: 10px; padding: 8px 0; font-size: 13px; font-weight: bold; color: #606266; display: flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+        .notice-container { background: #fffbe6; border: 1px solid #ffe58f; border-radius: 14px; padding: 14px; margin-top: 10px; font-size: 13px; color: #595959; margin-bottom: 15px; }
+        .notice-section { margin-bottom: 12px; }
+        .notice-section:last-child { margin-bottom: 0; }
+        
+        /* 注意事項置中標題 */
+        .notice-header { font-weight: bold; font-size: 15px; color: #873800; display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 6px; text-align: center; }
+        .notice-highlight { color: #ff4d4f; font-weight: bold; }
+        .step-list { margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
+        .step-item { display: flex; align-items: center; gap: 8px; font-weight: bold; color: #262626; }
+        .step-num { background: #ffe58f; color: #873800; width: 18px; height: 18px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+        
+        /* 跑單原因清單（縮排對齊設定） */
+        .reason-list { margin-top: 6px; display: flex; flex-direction: column; gap: 8px; line-height: 1.4; font-size: 12px; color: #434343; }
+        .reason-item { padding-left: 1.6em; text-indent: -1.6em; }
+
+        /* LINE 社群綠色按鈕樣式 */
+        .btn-line { width: 100%; background: #06c755; color: white; text-decoration: none; font-size: 14px; font-weight: bold; padding: 12px 0; border-radius: 12px; display: flex; align-items: center; justify-content: center; transition: background 0.2s; box-shadow: 0 2px 8px rgba(6, 199, 85, 0.25); margin-bottom: 18px; }
+        .btn-line:hover { background: #05b34c; }
+
+        /* 常用商品區塊樣式 */
+        .common-products-section { width: 100%; border-top: 1px dashed #e4e7ed; padding-top: 15px; margin-top: 5px; }
+        .common-title-box { text-align: center; margin-bottom: 10px; }
+        .common-title { font-size: 14px; font-weight: bold; color: #333; display: flex; align-items: center; justify-content: center; gap: 4px; }
+        .common-sub-text { font-size: 11px; color: #888; margin-top: 2px; }
+        .product-list { display: flex; flex-direction: column; gap: 10px; }
+        .product-item { display: flex; align-items: center; gap: 12px; background: #fbfbfb; border: 1px solid #ebedf0; border-radius: 12px; padding: 12px; text-decoration: none; transition: background 0.2s, border-color 0.2s; cursor: pointer; }
+        .product-item:hover { background: #f5f2fe; border-color: #d1c2fa; }
+        .product-icon { font-size: 24px; background: #f0ebfd; padding: 6px; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+        .product-info { display: flex; flex-direction: column; overflow: hidden; flex: 1; }
+        
+        .product-name { font-size: 14px; font-weight: bold; color: #2c3e50; text-align: left; }
+        .product-url { font-size: 11px; color: #a0a0a0; word-break: break-all; margin-top: 2px; text-align: left; }
+
+        .footer-text { text-align: center; font-size: 11px; color: #c0c4cc; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="header">
+        <!-- 左下角：短影音 -->
+        <div class="header-action-left">
+            <a class="header-action-btn" href="https://ananshopee.github.io/anan-video-shopee/">
+                <img src="短影音.png" alt="短影音" class="header-action-icon">
+            </a>
+        </div>
+
+        <!-- 中間標題：安媽陪你買 -->
+        <div class="header-title-box">
+            <div class="header-main-title">安媽陪你買</div>
+            <div class="header-sub-title">蝦皮社群推廣券</div>
+        </div>
+
+        <!-- 右下角：記事本（上傳表單） -->
+        <div class="header-action-right">
+            <a class="header-action-btn" href="https://forms.gle/svzgN4gbXynEa9rT9" target="_blank">
+                <img src="上傳表單.png" alt="上傳表單" class="header-action-icon form-icon">
+            </a>
+        </div>
+    </div>
+    
+    <div class="content">
+        <!-- 置中的貼上按鈕 -->
+        <div class="input-tools">
+            <button class="btn-paste" onclick="pasteFromClipboard()">📋 貼上網址</button>
+            <span class="status-tag" id="statusTag" style="display:none;">處理完成</span>
+        </div>
+
+        <div class="textarea-wrapper">
+            <textarea id="inputUrls" placeholder="每行一個網址，最多貼上五個。&#10;https://tw.shp.ee/...&#10;https://tw.shp.ee/...&#10;https://tw.shp.ee/...&#10;https://tw.shp.ee/...&#10;https://tw.shp.ee/..."></textarea>
+            <button class="btn-clear" onclick="clearInput()">🗑️</button>
+        </div>
+
+        <div class="result-header">
+            <span class="result-title">轉換結果</span>
+            <div class="action-btns-group">
+                <button class="btn-action-sm" onclick="shareAll()"><span>🔗</span> 分享</button>
+                <button class="btn-action-sm" onclick="copyAll()"><span>📋</span> 全部複製</button>
+                <div class="cart-tag">🛒 記得先刪除購物車</div>
+            </div>
+        </div>
+
+        <div id="outputContainer">
+            <div style="text-align: center; color: #909399; font-size: 13px; padding: 20px 0;">等待輸入有效網址...</div>
+        </div>
+
+        <div class="notice-container">
+            <div class="notice-section">
+                <div class="notice-header">🛒 下單前請注意</div>
+                <div>麻煩先 <span class="notice-highlight">刪除購物車內的原有商品</span>，再點擊轉換後的連結下單，避免跑單，安安才會有薪水喔。</div>
+            </div>
+
+            <div class="notice-section" style="border-top: 1px dashed #ffe58f; padding-top: 10px;">
+                <div class="notice-header" style="color: #d48806;">🔄 同商品下第二筆(含)以上</div>
+                <div>每下完一筆請務必：</div>
+                <div class="step-list">
+                    <div class="step-item"><span class="step-num">1</span> 把蝦皮 APP 完整關閉</div>
+                    <div class="step-item"><span class="step-num">2</span> 重新點擊連結下單</div>
+                </div>
+            </div>
+
+            <!-- 蝦幣回饋活動區塊 -->
+            <div class="notice-section" style="border-top: 1px dashed #ffe58f; padding-top: 10px;">
+                <div class="notice-header" style="color: #e65100; justify-content: center; text-align: center;">🦐 歡迎參與安安獨家蝦幣回饋活動 🦐</div>
+            </div>
+
+            <div class="notice-section" style="border-top: 1px dashed #ffe58f; padding-top: 10px;">
+                <div class="notice-header" style="color: #cf1322;">⚠️常見跑單原因：</div>
+                <div class="reason-list">
+                    <div class="reason-item"><b>1、直播商品：</b>若直播台有開分潤帳號且商品設有直播限時價，麻煩先從安安直播間加入購物車，再點擊轉換連結下單。</div>
+                    <div class="reason-item"><b>2、未立即結帳：</b>加入購物車後若沒有立刻結單，下單前請先刪除購物車商品，並重新點擊連結加入購物車。</div>
+                    <div class="reason-item"><b>3、變更商品規格：</b>加入購物車後，若有二次更改商品選項（如顏色或尺寸），請刪除商品後重新點擊連結加入購物車。</div>
+                    <div class="reason-item"><b>4、舊紀錄殘留：</b>手機可能暫存舊的點擊紀錄，請定期清理蝦皮暫存。（右下角「我的」→右上角⚙️→帳號設定→關於→清除暫存）</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LINE 社群按鈕 -->
+        <a href="https://line.me/ti/g2/KoLIm1ezHEN3vMHDNsLCfnrx8ExqA0sZj0tW9A?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" class="btn-line">
+            加入安安小草地享更多優惠
+        </a>
+
+        <!-- 常用商品區塊 -->
+        <div class="common-products-section">
+            <div class="common-title-box">
+                <div class="common-title">🏪 常用商品</div>
+                <div class="common-sub-text">(❶刪購物車 ❷關蝦皮APP ❸點下面加入)</div>
+            </div>
+
+            <div class="product-list">
+                <!-- 揪探吉 -->
+                <div class="product-item" onclick="openCommonProduct('https://tw.shp.ee/46xngdp3', '揪探吉')">
+                    <div class="product-icon">🧻</div>
+                    <div class="product-info">
+                        <div class="product-name">揪探吉</div>
+                        <div class="product-url">https://tw.shp.ee/46xngdp3</div>
+                    </div>
+                </div>
+
+                <!-- 好惠買 -->
+                <div class="product-item" onclick="openCommonProduct('https://tw.shp.ee/h5q49eer', '好惠買')">
+                    <div class="product-icon">🧻</div>
+                    <div class="product-info">
+                        <div class="product-name">好惠買</div>
+                        <div class="product-url">https://tw.shp.ee/h5q49eer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="footer-text">本工具會自動轉換成安媽陪你買的推廣連結</div>
+
+<script>
+    // 正確的推廣數字 ID
+    const MY_AFFILIATE_ID = "16392750009"; 
+
+    const input = document.getElementById('inputUrls');
+    const outputContainer = document.getElementById('outputContainer');
+    const statusTag = document.getElementById('statusTag');
+
+    let debounceTimer;
+    if (input) {
+        input.addEventListener('input', () => {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(processUrls, 300);
+        });
+    }
+
+    // 解析短網址為真實蝦皮網址
+    async function resolveShortUrl(shortUrl) {
+        try {
+            const res = await fetch(`https://unshorten.me/json/${encodeURIComponent(shortUrl)}`);
+            const data = await res.json();
+            if (data.success && data.resolved_url) {
+                return data.resolved_url;
+            }
+        } catch (e) {}
+        return shortUrl;
+    }
+
+    // 核心解套邏輯：拆解 origin_link 並還原成乾淨的原始商品連結
+    async function cleanAndExtractUrl(url) {
+        let currentUrl = url.trim();
+
+        // 1. 如果包含 origin_link 參數（即已包過的雙S推廣連結），直接提取裡面的原始商品網址
+        if (currentUrl.includes('origin_link=')) {
+            try {
+                const urlObj = new URL(currentUrl);
+                const originParam = urlObj.searchParams.get('origin_link');
+                if (originParam) {
+                    currentUrl = decodeURIComponent(originParam);
+                }
+            } catch (e) {
+                let parts = currentUrl.split('origin_link=');
+                if (parts[1]) {
+                    currentUrl = decodeURIComponent(parts[1].split('&')[0]);
+                }
+            }
+        }
+
+        // 2. 如果是短網址 (s.shopee.tw 或 tw.shp.ee)，向解短網址 API 請求還原為長網址
+        if (currentUrl.includes('s.shopee.tw') || currentUrl.includes('shp.ee')) {
+            currentUrl = await resolveShortUrl(currentUrl);
+        }
+
+        // 3. 移除追蹤參數 (問號後面的內容)，只保留最乾淨的商品網址
+        return currentUrl.split('?')[0];
+    }
+
+    // 常用商品點擊
+    async function openCommonProduct(shortUrl, productName) {
+        if (typeof gtag === 'function') {
+            gtag('event', 'click_buy_button', { 
+                'button_name': '常用商品 - ' + productName, 
+                'target_url': shortUrl 
+            });
+        }
+
+        statusTag.innerText = "開啟商品中...";
+        statusTag.style.display = 'inline';
+        
+        const cleanUrl = await cleanAndExtractUrl(shortUrl);
+        const encodedUrl = encodeURIComponent(cleanUrl);
+        const finalUrl = `https://s.shopee.tw/an_redir?origin_link=${encodedUrl}&affiliate_id=${MY_AFFILIATE_ID}&openExternalBrowser=1`;
+        
+        statusTag.style.display = 'none';
+        window.open(finalUrl, '_blank');
+    }
+
+    async function processUrls() {
+        if (!input) return;
+        const lines = input.value.split('\n');
+        let validLines = lines.filter(url => url.trim().length > 0 && (url.includes('shopee.tw') || url.includes('shp.ee')));
+
+        if (validLines.length === 0) {
+            outputContainer.innerHTML = '<div style="text-align: center; color: #909399; font-size: 13px; padding: 20px 0;">等待輸入有效網址...</div>';
+            statusTag.style.display = 'none';
+            return;
+        }
+
+        statusTag.innerText = "解析網址中...";
+        statusTag.style.display = 'inline';
+
+        let resultsHtml = [];
+
+        for (let rawUrl of validLines) {
+            // 自動過濾並拆解雙重轉址，取得乾淨商品網址
+            const cleanUrl = await cleanAndExtractUrl(rawUrl);
+            const encodedUrl = encodeURIComponent(cleanUrl);
+            const finalUrl = `https://s.shopee.tw/an_redir?origin_link=${encodedUrl}&affiliate_id=${MY_AFFILIATE_ID}&openExternalBrowser=1`;
+
+            resultsHtml.push(`
+                <div class="result-card">
+                    <div class="origin-link-text">原: ${rawUrl.trim()}</div>
+                    <div class="converted-url-box">${finalUrl}</div>
+                    <div class="result-bottom-btns">
+                        <a class="btn-go" href="${finalUrl}" target="_blank" onclick="gtag('event', 'click_buy_button', { 'button_name': '前往購買', 'target_url': '${finalUrl}' });">↗ 前往購買</a>
+                        <button class="btn-card-action" onclick="shareSingle('${finalUrl}')">🔗 分享</button>
+                        <button class="btn-card-action" onclick="copyText('${finalUrl}')">📋 複製</button>
+                    </div>
+                </div>
+            `);
+        }
+
+        outputContainer.innerHTML = resultsHtml.join('');
+        statusTag.innerText = "處理完成";
+    }
+
+    function clearInput() {
+        if (input) input.value = '';
+        processUrls();
+    }
+
+    async function pasteFromClipboard() {
+        try {
+            const text = await navigator.clipboard.readText();
+            if (input) input.value = text;
+            processUrls();
+        } catch (err) {
+            alert('請手動在文字框內貼上網址');
+        }
+    }
+
+    function copyText(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert('已複製連結！');
+        });
+    }
+
+    function copyAll() {
+        const cards = document.querySelectorAll('.converted-url-box');
+        if (cards.length === 0) return alert('沒有可複製的連結！');
+        
+        let allUrls = [];
+        cards.forEach(card => allUrls.push(card.innerText));
+        navigator.clipboard.writeText(allUrls.join('\n')).then(() => {
+            alert('已複製所有轉換後的連結！');
+        });
+    }
+
+    function shareSingle(url) {
+        if (navigator.share) {
+            navigator.share({ title: '蝦皮推廣連結', url: url });
+        } else {
+            copyText(url);
+        }
+    }
+
+    function shareAll() {
+        const cards = document.querySelectorAll('.converted-url-box');
+        if (cards.length === 0) return alert('沒有可分享的連結！');
+        
+        let allUrls = [];
+        cards.forEach(card => allUrls.push(card.innerText));
+        
+        if (navigator.share) {
+            navigator.share({ title: '蝦皮推廣連結', text: allUrls.join('\n') });
+        } else {
+            copyAll();
+        }
+    }
+</script>
+
+</body>
+</html>
